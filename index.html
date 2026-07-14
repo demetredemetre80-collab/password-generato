@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Password Generator</title>
+
+<style>
+body{
+    background:#111;
+    color:#00ff88;
+    font-family:Arial;
+    text-align:center;
+    padding-top:100px;
+}
+
+h1{
+    font-size:50px;
+}
+
+input{
+    padding:10px;
+    font-size:20px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:20px;
+    background:#00ff88;
+    border:none;
+    cursor:pointer;
+    margin:5px;
+}
+
+#pass{
+    margin-top:30px;
+    font-size:30px;
+    word-break:break-all;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔐 Password Generator</h1>
+
+<input type="number" id="length" value="12" min="4" max="64">
+
+<button onclick="gen()">Generate</button>
+
+<button onclick="copyPass()">📋 Copy Password</button>
+
+<div id="pass"></div>
+
+<script>
+function gen() {
+    let chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
+    let len = document.getElementById("length").value;
+    let pass = "";
+
+    for(let i = 0; i < len; i++) {
+        pass += chars[Math.floor(Math.random() * chars.length)];
+    }
+
+    document.getElementById("pass").textContent = pass;
+}
+
+function copyPass() {
+    let pass = document.getElementById("pass").textContent;
+
+    if(pass === "") {
+        alert("Generate a password first!");
+        return;
+    }
+
+    navigator.clipboard.writeText(pass);
+    alert("✅ Password copied!");
+}
+</script>
+
+</body>
+</html>
